@@ -1,0 +1,251 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #000000;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.title {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin-bottom: 50px;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+}
+
+/* Meters Grid */
+.meters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.meter-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    padding: 30px 20px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.meter-card.active {
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+.meter-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 15px;
+}
+
+.meter-icon svg {
+    width: 100%;
+    height: 100%;
+    color: #ffffff;
+}
+
+.meter-label {
+    font-size: 0.95em;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    opacity: 0.7;
+}
+
+/* Circular Progress Ring */
+.meter-circle {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 20px;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 8;
+}
+
+.progress-ring-fill {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 377;
+    stroke-dashoffset: 377;
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+.meter-value-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.meter-value {
+    font-size: 2em;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1;
+    margin-bottom: 3px;
+}
+
+.meter-unit {
+    font-size: 0.75em;
+    color: #ffffff;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.6;
+}
+
+/* Linear Progress Bar */
+.meter-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+}
+
+.meter-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: #ffffff;
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+/* Status Message */
+.status-message {
+    font-size: 16px;
+    color: #ffffff;
+    margin-bottom: 40px;
+    min-height: 24px;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+/* Start Button */
+.start-button {
+    background: #ffffff;
+    color: #000000;
+    border: none;
+    padding: 20px 50px;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.start-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-icon {
+    width: 22px;
+    height: 22px;
+}
+
+/* Footer */
+.footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer p {
+    font-size: 14px;
+    color: #ffffff;
+    font-weight: 400;
+    opacity: 0.5;
+}
+
+.footer .credit {
+    margin-top: 10px;
+    opacity: 0.7;
+}
+
+.footer .credit strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2em;
+        margin-bottom: 35px;
+    }
+    
+    .meters-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .meter-card {
+        padding: 25px 15px;
+    }
+    
+    .meter-circle {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .meter-value {
+        font-size: 1.8em;
+    }
+    
+    .start-button {
+        padding: 18px 40px;
+        font-size: 16px;
+    }
+}
+
+/* Smooth text rendering */
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed Test</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Internet Speed Test</h1>
+        
+        <!-- Speed Meters Grid -->
+        <div class="meters-grid">
+            <!-- Download Meter -->
+            <div class="meter-card" id="downloadCard">
+                <div class="meter-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                </div>
+                <div class="meter-label">Download</div>
+                <div class="meter-circle">
+                    <svg class="progress-ring" width="140" height="140">
+                        <circle class="progress-ring-bg" cx="70" cy="70" r="60" />
+                        <circle class="progress-ring-fill" id="downloadRing" cx="70" cy="70" r="60" />
+                    </svg>
+                    <div class="meter-value-container">
+                        <div class="meter-value" id="downloadSpeed">0</div>
+                        <div class="meter-unit" id="downloadUnit">Mbps</div>
+                    </div>
+                </div>
+                <div class="meter-bar">
+                    <div class="meter-bar-fill" id="downloadBar"></div>
+                </div>
+            </div>
+
+            <!-- Upload Meter -->
+            <div class="meter-card" id="uploadCard">
+                <div class="meter-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                </div>
+                <div class="meter-label">Upload</div>
+                <div class="meter-circle">
+                    <svg class="progress-ring" width="140" height="140">
+                        <circle class="progress-ring-bg" cx="70" cy="70" r="60" />
+                        <circle class="progress-ring-fill" id="uploadRing" cx="70" cy="70" r="60" />
+                    </svg>
+                    <div class="meter-value-container">
+                        <div class="meter-value" id="uploadSpeed">0</div>
+                        <div class="meter-unit" id="uploadUnit">Mbps</div>
+                    </div>
+                </div>
+                <div class="meter-bar">
+                    <div class="meter-bar-fill" id="uploadBar"></div>
+                </div>
+            </div>
+
+            <!-- Ping Meter -->
+            <div class="meter-card" id="pingCard">
+                <div class="meter-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                        <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                        <circle cx="12" cy="20" r="1"></circle>
+                    </svg>
+                </div>
+                <div class="meter-label">Ping</div>
+                <div class="meter-circle">
+                    <svg class="progress-ring" width="140" height="140">
+                        <circle class="progress-ring-bg" cx="70" cy="70" r="60" />
+                        <circle class="progress-ring-fill" id="pingRing" cx="70" cy="70" r="60" />
+                    </svg>
+                    <div class="meter-value-container">
+                        <div class="meter-value" id="pingSpeed">0</div>
+                        <div class="meter-unit" id="pingUnit">ms</div>
+                    </div>
+                </div>
+                <div class="meter-bar">
+                    <div class="meter-bar-fill" id="pingBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Message -->
+        <div class="status-message" id="statusMessage">
+            Click the button to start testing
+        </div>
+
+        <!-- Start Button -->
+        <button class="start-button" id="startButton">
+            <svg class="button-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                <path d="M10 8L16 12L10 16V8Z" fill="currentColor"/>
+            </svg>
+            <span id="buttonText">Start Test</span>
+        </button>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Real-time speed monitoring • Accurate measurements</p>
+            <p class="credit">Built by <strong>Kabeer Ahmad</strong></p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
