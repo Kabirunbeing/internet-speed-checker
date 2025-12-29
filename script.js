@@ -73,7 +73,7 @@ startButton.addEventListener('click', async function() {
     
     isTesting = true;
     startButton.disabled = true;
-    buttonText.textContent = 'Testing...';
+    buttonText.textContent = '[ SCANNING... ]';
     
     // Reset all meters
     updateMeter(downloadSpeed, downloadUnit, downloadRing, downloadBar, 0, 100);
@@ -87,7 +87,7 @@ startButton.addEventListener('click', async function() {
     
     isTesting = false;
     startButton.disabled = false;
-    buttonText.textContent = 'Test Again';
+    buttonText.textContent = '[ RE-EXECUTE ]';
     
     downloadCard.classList.remove('active');
     uploadCard.classList.remove('active');
@@ -99,31 +99,31 @@ async function runSpeedTest() {
     try {
         // Step 1: Test Ping
         pingCard.classList.add('active');
-        statusMessage.textContent = 'Measuring latency...';
+        statusMessage.textContent = 'PING_TEST: Measuring network latency...';
         await testPing();
         await sleep(800);
         pingCard.classList.remove('active');
         
         // Step 2: Test Download
         downloadCard.classList.add('active');
-        statusMessage.textContent = 'Testing download speed...';
+        statusMessage.textContent = 'DOWNLOAD_TEST: Analyzing bandwidth...';
         await testDownloadSpeed();
         await sleep(800);
         downloadCard.classList.remove('active');
         
         // Step 3: Test Upload
         uploadCard.classList.add('active');
-        statusMessage.textContent = 'Testing upload speed...';
+        statusMessage.textContent = 'UPLOAD_TEST: Testing outbound speed...';
         await testUploadSpeed();
         await sleep(500);
         uploadCard.classList.remove('active');
         
         // Complete
-        statusMessage.textContent = '✓ Test completed successfully!';
+        statusMessage.textContent = 'STATUS: Test sequence completed successfully';
         
     } catch (error) {
         console.error('Speed test error:', error);
-        statusMessage.textContent = 'Error during test. Please try again.';
+        statusMessage.textContent = 'ERROR: Test failed. Retry recommended.';
     }
 }
 
